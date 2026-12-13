@@ -1,0 +1,26 @@
+# Redmi K60 Pro (`socrates`) — TWRP (Unofficial)
+
+Unofficial **TWRP v9.0** port for **Redmi K60 Pro (`socrates`, SM8550)** running **LineageOS 24.0 (Android 17, Kernel `5.15.223`)**, with KeyMint V2 `/data` pattern/PIN decryption support.
+
+> **Disclaimer:** This is an **unofficial** community port. It is not affiliated with or endorsed by the official TWRP team. Flash at your own risk.
+
+## Downloads
+Download the standalone `.img` (Fastboot) or recovery-flashable `.zip` from **[Releases](../../releases)**.
+
+## Installation
+
+### Fastboot
+```bash
+fastboot flash recovery_a TWRP_v9.0_socrates_LOS24.img
+fastboot reboot bootloader
+fastboot flash recovery_b TWRP_v9.0_socrates_LOS24.img
+fastboot reboot recovery
+```
+
+### From Existing Recovery
+Flash `TWRP_v9.0_socrates_LOS24_flashable.zip` directly in recovery (flashes both `recovery_a` and `recovery_b`).
+
+## Technical Notes
+- Boot Header v4, ramdisk-only (`100 MB`), LZ4-Legacy CPIO, `AVB0` footer (`release_string` at offset 128).
+- Aligns `ro.build.version.release=17` and `ro.build.version.security_patch` with LineageOS 24.0 for TrustZone KeyMint V2 decryption.
+- Build/repack tool included in [`tools/twrp_tool.py`](tools/twrp_tool.py).

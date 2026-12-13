@@ -1,0 +1,5 @@
+*.img
+*.zip
+__pycache__/
+*.pyc
+work_*/
